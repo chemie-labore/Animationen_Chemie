@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f6f8">
+<title>Drei Versuche mit Bromthymolblau · Chemielabor</title>
+<style>
+:root{color-scheme:light;font-family:"Inter","DM Sans","Segoe UI",Arial,sans-serif;font-size:16px;color:#172f40;background:#f3f6f8;--navy:#143c53;--muted:#4c6572;--line:#d5dfe3}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(175deg,#f9fbfc 0%,#f2f5f7 75%)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #df8918;outline-offset:3px}
+button:disabled{cursor:default}
+header{border-bottom:1px solid var(--line);background:rgba(255,255,255,.91)}
+.bar,main{width:min(1120px,calc(100% - 64px));margin-inline:auto}
+.bar{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:690;font-size:17px;letter-spacing:-.03em}
+.brand-icon{width:31px;height:31px;display:grid;place-items:center;background:#143b50;border-radius:9px;color:#fff}
+svg.icon{width:20px;height:20px;display:block;flex:none}
+.reset{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;min-height:42px;border:1px solid #bfced5;border-radius:8px;background:#fff;font-weight:600;font-size:14px}
+.reset:hover{background:#eff5f7}
+.reset svg{width:17px;height:17px}
+main{padding:clamp(18px,4vh,42px) 0 22px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(36px,4.4vw,62px);letter-spacing:-.063em;line-height:1.04;font-weight:690;color:#17384a}
+.intro p{font-size:clamp(15px,1.45vw,18px);line-height:1.5;color:var(--muted);margin-top:9px}
+.setup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.1vw,26px);margin-top:clamp(16px,3.1vh,30px)}
+.setup{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #cfdade;border-radius:17px;background:#fff;box-shadow:0 5px 20px #223f4c0b,0 1px 2px #15384908}
+.setup-head{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:clamp(14px,2.4vh,24px) clamp(14px,2.6vw,30px) 0}
+.glass-label{color:#516b77;font-weight:680;font-size:13px;letter-spacing:.045em;margin-bottom:4px}
+h2{font-size:clamp(21px,2.7vw,35px);line-height:1.09;letter-spacing:-.045em;font-weight:665}
+.formula{align-self:center;flex:none;color:#244f65;background:#edf4f7;border:1px solid #d0e0e7;border-radius:8px;padding:6px 9px;font-size:clamp(14px,1.55vw,20px);line-height:1.15;font-weight:620;letter-spacing:-.02em;white-space:nowrap}
+.formula small{font-size:.7em;font-weight:500;padding-left:2px}
+.scene{position:relative;margin-top:2px;display:grid;place-items:center;height:clamp(180px,38vh,350px);overflow:hidden;background:linear-gradient(180deg,#fff 0%,#fafcfd 87%,#f3f6f7 100%)}
+.scene svg,.scene canvas{width:100%;height:100%;display:block}
+.setup-foot{border-top:1px solid #dbe3e7;padding:clamp(10px,1.7vh,18px) clamp(14px,2.6vw,30px) clamp(14px,2.5vh,23px)}
+
+
+
+.action{width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #10384e;border-radius:8px;background:#173f56;color:#fff;font-size:16px;font-weight:620;line-height:1.2;padding:9px 7px;transition:background .15s}
+.action:not(:disabled):hover{background:#235672}
+.action:active:not(:disabled){background:#102e40}
+.action:disabled{background:#416478;border-color:#416478}
+.action svg{height:17px;width:17px}
+.action .replay{display:none}
+.setup[data-state=done] .action .replay{display:block}
+.setup[data-state=done] .action .play,.setup[data-state=running] .action svg{display:none}
+@media(min-width:801px) and (max-height:680px){.bar{min-height:48px}main{padding-top:13px}.intro p{margin-top:5px}h1{font-size:40px}.setup-grid{margin-top:12px}.scene{height:clamp(152px,34vh,228px)}.setup-head{padding-top:12px}.setup-foot{padding-top:7px;padding-bottom:12px}}
+@media(max-width:800px){.bar,main{width:calc(100% - 32px)}.bar{min-height:52px}.setup{border-radius:13px}.setup-head{padding-inline:14px}.scene{height:auto;aspect-ratio:4/3;max-height:310px}.setup-foot{padding-inline:14px}}
+@media(max-width:580px){.bar,main{width:calc(100% - 20px)}main{padding-top:20px}.setup-grid{gap:8px}.setup-head{display:block;padding:12px 10px 0;position:relative}.glass-label{font-size:12px;letter-spacing:0}.formula{margin-top:6px;display:inline-block;padding:3px 6px;font-size:14px;border-radius:5px}h2{font-size:clamp(15px,4.2vw,23px)}.setup-foot{padding:9px}.scene{aspect-ratio:1.2}.action{font-size:13px;gap:4px;min-height:46px}.action svg{height:13px;width:13px}.intro p{font-size:15px}.brand{font-size:16px}.reset{font-size:13px}.setup{border-radius:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+[hidden]{display:none!important}
+.chapter-nav{display:flex;align-items:center;gap:4px;border:1px solid #d0dce2;border-radius:10px;padding:3px;background:#f4f7f8}
+.chapter-nav a{color:#415d6b;padding:8px 13px;min-height:38px;display:flex;align-items:center;text-decoration:none;border-radius:7px;font-size:14px;font-weight:620;line-height:1.2}
+.chapter-nav a[aria-current]{background:#1d4256;color:#fff}
+.chapter-nav a:not([aria-current]):hover{background:#e8eff2}
+.chapter-nav a:focus-visible{outline:3px solid #df8918;outline-offset:1px}
+.setup[data-state=locked] .action,.setup[data-state=complete] .action{background:#eef3f5;border-color:#d4dfe3;color:#526a76}
+.setup[data-state=locked] .action svg,.setup[data-state=complete] .action svg{display:none}
+#tropfenversuch .setup-grid{grid-template-columns:minmax(0,1fr);max-width:760px;margin-inline:auto}
+#tropfenversuch .scene{height:clamp(220px,42vh,390px);aspect-ratio:auto;max-height:none}
+@media(max-width:850px){.bar{flex-wrap:wrap;padding:7px 0;row-gap:7px}.chapter-nav{order:3;width:100%}.chapter-nav a{flex:1;justify-content:center;text-align:center;padding:7px 3px;min-height:38px}}
+@media(max-width:420px){.chapter-nav a{font-size:13px}.bar{min-height:46px}.action{font-size:12px}}
+
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><span class="brand-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-5 0v6l-6 10a1.2 1.2 0 0 0 1 2h14a1.2 1.2 0 0 0 1-2L14 9V3M7.5 14.5c3-1.4 5 1.7 9 0"/><circle cx="10" cy="17.4" r=".7" fill="currentColor" stroke="none"/></svg></span>Chemielabor</div>
+<nav class="chapter-nav" aria-label="Versuch auswählen"><a href="#gase" aria-current="page">1 · Gase</a><a href="#mineralwasser">2 · Mineralwasser</a><a href="#tropfenversuch">3 · Tropfenversuch</a></nav>
+  <button class="reset" type="button" id="reset" title="Aktuellen Versuch zurücksetzen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"/><path d="M4.7 9a8 8 0 1 1-.3 5"/></svg>Zurücksetzen</button>
+</div></header>
+<main><section id="gase" aria-labelledby="title-gase"><div class="intro"><h1 id="title-gase">Gase in Wasser</h1><p>Beide Bechergläser enthalten Wasser mit Bromthymolblau (BTB). Leite die Gase ein und vergleiche die beiden Bechergläser.</p></div><div class="setup-grid"><article class="setup" data-kind="acid" aria-labelledby="name-acid">
+      <div class="setup-head"><div><p class="glass-label">Becherglas 1</p><h2 id="name-acid">Chlorwasserstoff</h2></div><span class="formula">HCl<small>(g)</small></span></div>
+      <div class="scene" role="img" aria-label="Gasspritze mit Einleitungsrohr im ersten Becherglas"></div>
+      <div class="setup-foot">
+        <button class="action" type="button"><svg class="icon play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.8a.8.8 0 0 1 1.2-.7l10 6.2a.8.8 0 0 1 0 1.4l-10 6.2a.8.8 0 0 1-1.2-.7z" fill="currentColor"/></svg><svg class="icon replay" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v5h5M3.5 8a7 7 0 1 1 .2 5"/></svg><span>HCl einleiten</span></button>
+      </div>
+    </article><article class="setup" data-kind="base" aria-labelledby="name-base">
+      <div class="setup-head"><div><p class="glass-label">Becherglas 2</p><h2 id="name-base">Ammoniak</h2></div><span class="formula">NH₃<small>(g)</small></span></div>
+      <div class="scene" role="img" aria-label="Gasspritze mit Einleitungsrohr im zweiten Becherglas"></div>
+      <div class="setup-foot">
+        <button class="action" type="button"><svg class="icon play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.8a.8.8 0 0 1 1.2-.7l10 6.2a.8.8 0 0 1 0 1.4l-10 6.2a.8.8 0 0 1-1.2-.7z" fill="currentColor"/></svg><svg class="icon replay" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v5h5M3.5 8a7 7 0 1 1 .2 5"/></svg><span>NH₃ einleiten</span></button>
+      </div>
+    </article></div></section><section id="mineralwasser" hidden aria-labelledby="title-mineralwasser"><div class="intro"><h1 id="title-mineralwasser">Kohlensäure im Mineralwasser</h1><p>Beide Proben enthalten kohlensäurehaltiges Mineralwasser und BTB. Erwärme zuerst das Reagenzglas. Verändere dann den Druck in der verschlossenen Spritze.</p></div><div class="setup-grid"><article class="setup" data-kind="heat" aria-labelledby="name-heat">
+      <div class="setup-head"><div><p class="glass-label">Offenes Reagenzglas</p><h2 id="name-heat">Erwärmen</h2></div><span class="formula">Wärme</span></div>
+      <div class="scene" role="img" aria-label="Reagenzglas in einem beheizbaren Wasserbad"></div>
+      <div class="setup-foot">
+        <button class="action" type="button"><svg class="icon play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.8a.8.8 0 0 1 1.2-.7l10 6.2a.8.8 0 0 1 0 1.4l-10 6.2a.8.8 0 0 1-1.2-.7z" fill="currentColor"/></svg><svg class="icon replay" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v5h5M3.5 8a7 7 0 1 1 .2 5"/></svg><span>Reagenzglas erwärmen</span></button>
+      </div>
+    </article><article class="setup" data-kind="pressure" aria-labelledby="name-pressure">
+      <div class="setup-head"><div><p class="glass-label">Verschlossene Spritze</p><h2 id="name-pressure">Druck ändern</h2></div><span class="formula">CO₂</span></div>
+      <div class="scene" role="img" aria-label="Spritze mit flüssiger Probe und abgeschlossenem CO₂-Gasraum"></div>
+      <div class="setup-foot">
+        <button class="action" type="button"><svg class="icon play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.8a.8.8 0 0 1 1.2-.7l10 6.2a.8.8 0 0 1 0 1.4l-10 6.2a.8.8 0 0 1-1.2-.7z" fill="currentColor"/></svg><svg class="icon replay" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v5h5M3.5 8a7 7 0 1 1 .2 5"/></svg><span>Nach dem Erwärmen</span></button>
+      </div>
+    </article></div></section><section id="tropfenversuch" hidden aria-labelledby="title-tropfenversuch"><div class="intro"><h1 id="title-tropfenversuch">Natronlauge in Salzsäure</h1><p>Die salzsaure Lösung enthält BTB. Beobachte beim Zutropfen besonders die Stelle, an der die Tropfen auf die Flüssigkeit treffen.</p></div><div class="setup-grid"><article class="setup" data-kind="drops" aria-labelledby="name-drops">
+      <div class="setup-head"><div><p class="glass-label">Becherglas mit Salzsäure</p><h2 id="name-drops">Tropfenweise Zugabe</h2></div><span class="formula">NaOH<small>(aq)</small></span></div>
+      <div class="scene" role="img" aria-label="Tropfpipette mit farbloser Natronlauge über einem Becherglas mit Salzsäure und BTB"></div>
+      <div class="setup-foot">
+        <button class="action" type="button"><svg class="icon play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.8a.8.8 0 0 1 1.2-.7l10 6.2a.8.8 0 0 1 0 1.4l-10 6.2a.8.8 0 0 1-1.2-.7z" fill="currentColor"/></svg><svg class="icon replay" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v5h5M3.5 8a7 7 0 1 1 .2 5"/></svg><span>Natronlauge zutropfen</span></button>
+      </div>
+    </article></div></section></main>
+<script>
+let apparatusSerial = 0;
+
+function createApparatus(host, kind) {
+  const uid = 'gas-apparatus-' + (++apparatusSerial);
+  const target = kind === 'acid'
+    ? { top: '#ffe65a', middle: '#f9d431', bottom: '#edbb22', surface: '#ffeb70', edge: '#ac8319' }
+    : { top: '#589fe9', middle: '#347be0', bottom: '#205bc7', surface: '#75b6f2', edge: '#27528f' };
+  const initial = { top: '#96cf65', middle: '#70bd4c', bottom: '#4ea13f', surface: '#b0dd82', edge: '#527f3c' };
+  const fluid = 'M100 180 Q149 193 202 192 Q257 193 306 180 L300 259 C299 272 280 278 205 278 C151 278 109 275 107 261 Z';
+  const tube = 'M278 54 H283 Q292 54 292 64 V242';
+  const barrel = 'M133 40 Q189 37 247 39 Q257 39 263 46 L266 50 V58 L263 62 Q259 69 248 70 Q189 72 133 69 Z';
+
+  const syringeTicks = Array.from({ length: 21 }, (_, i) => {
+    const x = 148 + i * 5;
+    return '<path d="M' + x + ' 40.8 v' + (i % 5 === 0 ? 6.5 : 3.3) + '"/>';
+  }).join('');
+  const glassTicks = Array.from({ length: 9 }, (_, i) => {
+    const y = 253 - i * 12;
+    const x = 123 - i * 0.5;
+    return '<path d="M' + x + ' ' + y + ' l' + (i % 2 === 0 ? 15 : 8) + ' 0.9"/>';
+  }).join('');
+  const id = (name) => uid + '-' + name;
+  const paint = (name) => 'url(#' + id(name) + ')';
+  host.innerHTML = `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet"
+         style="display:block;width:100%;height:100%;overflow:visible" role="img" aria-labelledby="${id('title')}">
+      <title id="${id('title')}">Gasspritze mit Einleitungsrohr in einem Becherglas mit Wasser und Bromthymolblau</title>
+      <defs>
+        <linearGradient id="${id('glass')}" x1="0" x2="1" y1="0" y2=".1" gradientUnits="objectBoundingBox">
+          <stop stop-color="#9bb8bc" stop-opacity=".37"/><stop offset=".10" stop-color="#fff" stop-opacity=".63"/>
+          <stop offset=".25" stop-color="#eff6f6" stop-opacity=".16"/><stop offset=".67" stop-color="#fff" stop-opacity=".08"/>
+          <stop offset=".92" stop-color="#cadae0" stop-opacity=".35"/><stop offset="1" stop-color="#94b1b8" stop-opacity=".46"/>
+        </linearGradient>
+        <linearGradient id="${id('liquid')}" x1="0" x2="0" y1="0" y2="1">
+          <stop data-part="top" stop-color="${initial.top}"/><stop data-part="middle" offset=".57" stop-color="${initial.middle}"/>
+          <stop data-part="bottom" offset="1" stop-color="${initial.bottom}"/>
+        </linearGradient>
+        <linearGradient id="${id('barrel')}" x1="0" y1="0" x2=".05" y2="1">
+          <stop stop-color="#b3c8ca" stop-opacity=".74"/><stop offset=".13" stop-color="#fff" stop-opacity=".93"/>
+          <stop offset=".35" stop-color="#e6f1f3" stop-opacity=".44"/><stop offset=".65" stop-color="#fff" stop-opacity=".16"/>
+          <stop offset=".86" stop-color="#b1c6ca" stop-opacity=".57"/><stop offset="1" stop-color="#d8e4e5" stop-opacity=".8"/>
+        </linearGradient>
+        <linearGradient id="${id('plunger')}" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="#dbe6e4"/><stop offset=".32" stop-color="#f9fbf7"/><stop offset=".54" stop-color="#c3d0cf"/><stop offset="1" stop-color="#8da4a5"/>
+        </linearGradient>
+        <linearGradient id="${id('seal')}" x1="0" y1="0" x2=".12" y2="1">
+          <stop stop-color="#536969"/><stop offset=".38" stop-color="#91a3a0"/><stop offset=".60" stop-color="#516565"/><stop offset="1" stop-color="#374c4e"/>
+        </linearGradient>
+        <radialGradient id="${id('shadow')}"><stop stop-color="#526f6b" stop-opacity=".23"/><stop offset=".64" stop-color="#71877a" stop-opacity=".12"/><stop offset="1" stop-color="#8c9b92" stop-opacity="0"/></radialGradient>
+        <radialGradient id="${id('plume')}"><stop stop-color="${target.middle}" stop-opacity=".98"/><stop offset=".55" stop-color="${target.middle}" stop-opacity=".66"/><stop offset="1" stop-color="${target.middle}" stop-opacity="0"/></radialGradient>
+        <clipPath id="${id('fluid-clip')}"><path d="${fluid}"/><ellipse cx="203" cy="180.5" rx="103" ry="10.5"/></clipPath>
+      </defs>
+
+      <ellipse cx="204" cy="280" rx="133" ry="12" fill="${paint('shadow')}"/>
+      <path d="M96 121 C154 107 256 108 307 121 L310 124 L303 261 Q302 276 280 279 C241 285 163 284 124 277 Q106 274 104 261 L96 136 L85 124 Q82 120 88 121 Z"
+            fill="${paint('glass')}" stroke="#7e999d" stroke-width="1.6"/>
+      <path d="M97 123 C141 108 262 109 305 122" fill="none" stroke="#9fb4b5" stroke-width="1.6"/>
+
+      <path d="${fluid}" fill="${paint('liquid')}"/>
+      <ellipse data-part="surface" cx="203" cy="180.5" rx="103" ry="10.5" fill="${initial.surface}"/>
+      <g clip-path="${paint('fluid-clip')}">
+        <g data-part="plume" opacity="0">
+          <ellipse data-part="cloud" cx="292" cy="238" rx="45" ry="65" fill="${paint('plume')}"/>
+          <ellipse data-part="wake" cx="282" cy="213" rx="30" ry="32" fill="${paint('plume')}"/>
+        </g>
+      </g>
+      <path d="M100 180.4 C126 193 269 197 306 180.4" data-part="edge" stroke="${initial.edge}" stroke-width="1.2" fill="none" opacity=".73"/>
+      <path d="M102 179.6 C132 168 251 166 301 177" fill="none" stroke="#fff" stroke-width="1.4" opacity=".5"/>
+
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="${tube}" stroke="#59777e" stroke-width="6.1" opacity=".89"/>
+        <path d="${tube}" stroke="#dbe9e8" stroke-width="3.7"/>
+        <path d="M278 53.3 H283 Q291 53.3 291.2 64 V241" stroke="#fff" stroke-width="1.1" opacity=".97"/>
+      </g>
+      <ellipse cx="292" cy="241.8" rx="2.8" ry="1.25" fill="#698586" stroke="#dfebe7" stroke-width=".6"/>
+      <g data-part="bubbles" clip-path="${paint('fluid-clip')}" fill="#f4fcff" fill-opacity=".36" stroke="#f7ffff" stroke-width="1.35">
+        ${'<circle r="0"/>'.repeat(9)}
+      </g>
+
+      <path d="M101 132 L108 254 Q109 267 116 269" fill="none" stroke="#fff" stroke-opacity=".83" stroke-width="3.7" stroke-linecap="round"/>
+      <path d="M111 145 L115 199" fill="none" stroke="#fff" stroke-opacity=".61" stroke-width="2.1" stroke-linecap="round"/>
+      <path d="M303 147 L297 255 Q296 268 285 270" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M110 265 C123 282 284 285 299 266" fill="none" stroke="#eff9f6" stroke-width="2" opacity=".8"/>
+      <path d="M86 122 C88 123 92 123 97 122 C143 137 266 139 307 123 Q311 121 309 125 C269 141 141 139 98 126 L90 124"
+            fill="#f5fbfa" fill-opacity=".7" stroke="#8ca7a9" stroke-width="1.4" stroke-linejoin="round"/>
+      <g fill="none" stroke="#34565a" stroke-opacity=".62" stroke-width="1.3" stroke-linecap="round">${glassTicks}</g>
+      <g theme="labels" fill="#34565a" font-family="Arial,sans-serif" font-size="8" opacity=".78">
+        <text x="141" y="209">100</text><text x="143" y="234">50</text><text x="119" y="150">mL</text>
+      </g>
+
+      <g>
+        <path d="${barrel}" fill="#dce9eb" fill-opacity=".48" stroke="#7f989e" stroke-width="1.55"/>
+        <g data-part="piston" stroke-linejoin="round">
+          <path d="M18 50 H145 V58 H18 Z" fill="${paint('plunger')}" stroke="#83999b" stroke-width="1.25"/>
+          <path d="M18 53.2 H145" stroke="#fbfefa" stroke-width="1.1"/>
+          <rect x="13" y="39" width="6.5" height="30" rx="2.8" fill="${paint('plunger')}" stroke="#738b90" stroke-width="1.4"/>
+          <path d="M141 42 Q148 39 153 43 L156 48 V61 L153 66 Q147 68 141 66 Z" fill="${paint('seal')}" stroke="#43595f" stroke-width="1.15"/>
+          <path d="M143 43 V65 M150 42 V65" stroke="#314c50" stroke-width="1.4" opacity=".68"/>
+        </g>
+        <path d="${barrel}" fill="${paint('barrel')}" stroke="#718c91" stroke-width="1.5"/>
+        <path d="M138 42 C177 39.8 227 39.8 252 41" stroke="#fff" stroke-width="1.9" fill="none"/>
+        <path d="M141 63.5 H250" stroke="#fff" stroke-width="2.2" fill="none" opacity=".69"/>
+        <g stroke="#476066" stroke-width="1.05" fill="none">${syringeTicks}</g>
+        <path d="M128.5 35 Q128.5 32 131.5 32 H134 Q136.5 32 136.5 35 V73 Q136.5 76 134 76 H131.5 Q128.5 76 128.5 73 Z"
+              fill="${paint('plunger')}" stroke="#718990" stroke-width="1.4"/>
+        <path d="M132 35 V73" stroke="#fff" opacity=".84" stroke-width="1.6"/>
+        <path d="M262 48 L274 51 H280 V57 H274 L262 60 Z" fill="${paint('plunger')}" stroke="#738e92" stroke-width="1.2"/>
+        <path d="M264.5 50.4 L274 52.5 H279" fill="none" stroke="#fff" stroke-width="1.1"/>
+      </g>
+    </svg>`;
+
+  const part = (name) => host.querySelector('[data-part="' + name + '"]');
+  const piston = part('piston');
+  const plume = part('plume');
+  const cloud = part('cloud');
+  const wake = part('wake');
+  const bubbles = Array.from(part('bubbles').children);
+  const shades = Object.keys(initial).map((name) => ({
+    node: part(name),
+    attribute: name === 'edge' ? 'stroke' : name === 'surface' ? 'fill' : 'stop-color',
+    from: channels(initial[name]),
+    to: channels(target[name])
+  }));
+
+  function channels(hex) {
+    return [1, 3, 5].map((index) => parseInt(hex.substring(index, index + 2), 16));
+  }
+
+  function ease(value) {
+    const t = Math.min(1, Math.max(value, 0));
+    return t * t * (3 - 2 * t);
+  }
+
+  function render(progress) {
+    const p = Math.min(1, Math.max(0, progress));
+    piston.setAttribute('transform', 'translate(' + (ease(p / 0.84) * 106).toFixed(2) + ' 0)');
+    const mixed = ease((p - 0.22) / 0.75);
+    for (const shade of shades) {
+      const rgb = shade.from.map((start, i) => Math.round(start + (shade.to[i] - start) * mixed));
+      shade.node.setAttribute(shade.attribute, 'rgb(' + rgb.join(',') + ')');
+    }
+    const spread = ease((p - 0.03) / 0.70);
+    plume.setAttribute('opacity', (ease(p / 0.14) * (1 - ease((p - 0.65) / 0.32))).toFixed(3));
+    cloud.setAttribute('cx', 292 - spread * 34);
+    cloud.setAttribute('cy', 242 - spread * 11);
+    cloud.setAttribute('rx', 3 + 151 * spread);
+    cloud.setAttribute('ry', 3 + 70 * spread);
+    wake.setAttribute('cx', 292 - spread * 25);
+    wake.setAttribute('cy', 242 - spread * 55);
+    wake.setAttribute('rx', 2 + spread * 74);
+    wake.setAttribute('ry', 2 + spread * 36);
+
+    bubbles.forEach((bubble, index) => {
+      const time = p * 5.5 - 0.22 - index * 0.115;
+      const lifetime = 0.86 + (index % 3) * 0.11;
+      const period = 1.28;
+      const lastRelease = Math.floor(time / period) * period + 0.22 + index * 0.115;
+      const age = (time % period) / lifetime;
+      if (time < 0 || lastRelease > 4.42 || age >= 1 || p === 1) {
+        bubble.setAttribute('r', '0');
+        return;
+      }
+      const amplitude = 2 + index % 4;
+      const x = 292 + Math.sin(age * 5.4 + index * 1.65) * amplitude * age - 3 * age;
+      const y = 240 - age * (52 + (index % 4) * 4);
+      const size = (1.55 + (index % 3) * 0.42) * Math.min(1, age * 9) * (1 - 0.46 * age);
+      bubble.setAttribute('cx', x.toFixed(2));
+      bubble.setAttribute('cy', y.toFixed(2));
+      bubble.setAttribute('r', size.toFixed(2));
+      bubble.setAttribute('opacity', (1 - ease((age - 0.72) / 0.28)).toFixed(2));
+    });
+  }
+
+  render(0);
+  return { render };
+}
+
+let carbonApparatusSerial = 0;
+
+function createCarbonApparatus(host, kind) {
+  const heat = kind === 'heat';
+  const key = 'carbon-apparatus-' + (++carbonApparatusSerial) + '-';
+  const paint = (name) => 'url(#' + key + name + ')';
+  const yellow = ['#ffe65a', '#f9d431', '#edbb22', '#ffeb70', '#ac8319'];
+  const green = ['#96cf65', '#70bd4c', '#4ea13f', '#b0dd82', '#527f3c'];
+  const liquid = heat
+    ? 'M169 124 Q196 131 223 124 V190 C223 205 212 216 196 216 C180 216 169 205 169 190 Z'
+    : 'M160 162 Q197 169 234 162 V221 Q234 228 227 231 L205 238 V248 H189 V238 L167 231 Q160 228 160 221 Z';
+  const sx = heat ? 196 : 197, sy = heat ? 124 : 162, sw = heat ? 27 : 37;
+  const glass = paint('glass'), metal = paint('metal'), shadow = paint('shadow');
+  const fluidFill = `<path d="${liquid}" fill="${paint('liquid')}"/>
+    <ellipse data-carbon="surface" cx="${sx}" cy="${sy}" rx="${sw}" ry="${heat ? 3.5 : 4.3}" fill="${yellow[3]}"/>
+    <path data-carbon="edge" d="M${sx-sw} ${sy} Q${sx} ${sy+(heat ? 7 : 8.6)} ${sx+sw} ${sy}" stroke="${yellow[4]}" fill="none" stroke-width="1.1" opacity=".62"/>
+    <g clip-path="${paint('liquid-clip')}" fill="#fbffff" fill-opacity=".32" stroke="#fff" stroke-opacity=".94" stroke-width="1.1" data-carbon="bubbles">
+      ${'<circle r="0"/>'.repeat(15)}
+    </g>`;
+
+  // The bath and its liquid have their own outlines so only the sample changes colour.
+  const bath = () => `
+    <ellipse cx="196" cy="271" rx="145" ry="10" fill="${shadow}"/>
+    <g stroke-linejoin="round">
+      <path d="M50 254 L64 247 H108 L121 251 V258 Q86 263 50 259 Z" fill="${metal}" stroke="#7e9696" stroke-width="1.3"/>
+      <rect x="70" y="42" width="7" height="209" rx="2.5" fill="${metal}" stroke="#809597" stroke-width="1.2"/>
+      <rect x="66" y="66" width="16" height="16" rx="3" fill="#82979a" stroke="#607779"/>
+      <path d="M77 72 H164 L172 67" fill="none" stroke="#536e72" stroke-width="6" stroke-linecap="round"/>
+      <path d="M77 71 H164 L171 66" fill="none" stroke="#c0cccc" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="71" cy="73" r="4" fill="#889b9c" stroke="#52696b"/>
+      <path d="M169 68 C174 61 188 60 201 62" fill="none" stroke="#72878a" stroke-width="4.6" stroke-linecap="round"/>
+      <path d="M107 239 L118 225 H277 L290 239 L287 263 Q286 267 281 267 H114 Q109 267 108 263 Z" fill="${paint('device')}" stroke="#788f8e" stroke-width="1.6"/>
+      <path d="M108 238 H289 L286 259 H111 Z" fill="#dce4e0" stroke="#a0b1ab" stroke-width="1"/>
+      <rect x="115" y="265" width="21" height="4" rx="1.7" fill="#6f817e"/><rect x="259" y="265" width="21" height="4" rx="1.7" fill="#6f817e"/>
+      <path d="M113 237 L123 226 H273 L284 237 Z" fill="#73878a" stroke="#61767a" stroke-width="1.5"/>
+      <path data-carbon="hot" d="M114 236 L124 227 H272 L282 236 Z" fill="#db815e" opacity="0"/>
+      <circle cx="266" cy="248" r="6.8" fill="${metal}" stroke="#728887" stroke-width="1.3"/>
+      <path d="M266 248 l-2 -4.5" fill="none" stroke="#5b6b6a" stroke-width="1.5"/>
+      <circle data-carbon="light" cx="127" cy="249" r="3.2" fill="#899b95" stroke="#728882" stroke-width=".8"/>
+      <path d="M139 250 q1.8-1.4 0-3.2 t0-3.2 m3.6 6.4 q1.8-1.4 0-3.2 t0-3.2 m3.6 6.4 q1.8-1.4 0-3.2 t0-3.2" fill="none" stroke="#839591" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+    <path d="M112 111 C150 102 239 102 281 111 L278 217 Q277 226 267 228 C237 233 158 233 130 227 Q120 225 119 217 L112 122 L105 115 Q103 112 107 112 Z" fill="${glass}" stroke="#7e999d" stroke-width="1.5"/>
+    <path d="M116 145 C148 135 244 135 280 145 L276 216 Q275 222 267 224 C237 231 153 229 131 224 Q123 222 122 216 Z" fill="#c6e4e7" fill-opacity=".30"/>
+    <path d="M116 145 C150 137 239 135 280 145" fill="none" stroke="#9bbfc2" stroke-width="1.1" opacity=".72"/>
+    <path d="M167 38 Q196 32 225 38 V190 C225 207 212 219 196 219 C179 219 167 207 167 190 Z" fill="${glass}" stroke="#788f92" stroke-width="1.7"/>
+    ${fluidFill}
+    <path d="M171 47 V189 Q172 206 185 212" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" opacity=".90"/>
+    <path d="M221.7 47 V189" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".72"/>
+    <ellipse cx="196" cy="37.5" rx="30.7" ry="4.8" fill="#e3eeee" stroke="#859fa0" stroke-width="1.3"/>
+    <ellipse cx="196" cy="37.2" rx="27.6" ry="3" fill="#f5f9f6" stroke="#a7bcbc" stroke-width=".8"/>
+    <path d="M160 73 H166 C173 82 191 82 199 79" fill="none" stroke="#819596" stroke-width="4.1" stroke-linecap="round"/>
+    <path d="M183 80 Q192 82 199 79" fill="none" stroke="#506668" stroke-width="4.8" stroke-linecap="round"/>
+    <path d="M106 113 L111 113 C143 123 241 128 279 113" fill="none" stroke="#88a4a7" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M112 116 C156 127 236 127 277 116" fill="none" stroke="#fff" stroke-width="1.4" opacity=".85"/>
+    <path d="M116 145 C142 156 252 156 279 145" fill="none" stroke="#99bec3" stroke-width="1.35" opacity=".84"/>
+    <path d="M116 148 L122 215 Q123 223 131 224 M278 155 L275 212" fill="none" stroke="#faffff" stroke-width="2.5" opacity=".88" stroke-linecap="round"/>
+    <g fill="none" stroke="#698b90" opacity=".80" stroke-width="1.25">
+      <path d="M126 202 l12 .8 M125 189 l7 .5 M124 176 l12 .8 M123 163 l7 .5 M122 150 l12 .8 M121 137 l7 .5"/>
+    </g>`;
+
+  const syringe = () => {
+    const graduation = Array.from({length: 19}, (_, i) => {
+      const y = 103 + i * 6.5;
+      return '<path d="M224 ' + y + 'h' + (i % 3 === 0 ? 9 : 4.5) + '"/>';
+    }).join('');
+    return `
+      <ellipse cx="198" cy="279" rx="85" ry="8" fill="${shadow}"/>
+      <path d="M157.5 78 Q197 67 237 78 V221 Q237 229 229 233 L207 240 V249 H187 V240 L165 233 Q157.5 229 157.5 221 Z" fill="${glass}" stroke="#7b9599" stroke-width="1.65"/>
+      ${fluidFill}
+      <g data-carbon="piston" stroke-linejoin="round">
+        <path d="M188.5 21 H205.5 V84 H188.5 Z" fill="${metal}" stroke="#809797" stroke-width="1.25"/>
+        <path d="M195 23 V81" stroke="#fff" stroke-width="2" opacity=".8"/>
+        <rect x="169" y="13" width="56" height="8" rx="3.5" fill="${metal}" stroke="#748c8e" stroke-width="1.3"/>
+        <path d="M173 14.6 H220" stroke="#f8fffd" stroke-width="1.0"/>
+        <path d="M160 81 Q196 74 234 81 V94 Q198 102 160 94 Z" fill="${paint('seal')}" stroke="#52696a" stroke-width="1.4"/>
+        <path d="M161 85 Q197 91 233 85 M161 90 Q197 96 233 90" fill="none" stroke="#526769" stroke-width="1.2"/>
+      </g>
+      <path d="M157.5 78 V220 Q157.5 229 166 232 L186.5 240 M237 78 V220 Q237 229 229 232 L207 240" fill="none" stroke="#779296" stroke-width="1.4"/>
+      <path d="M162.5 83 V218 Q162.5 224 167 226" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3.4" opacity=".86"/>
+      <path d="M233.1 86 V219" fill="none" stroke="#fff" stroke-width="1.8" opacity=".77"/>
+      <path d="M148 73 Q196 62 246 73 L246 78 Q196 69 148 79 Z" fill="${metal}" stroke="#7d979a" stroke-width="1.4" stroke-linejoin="round"/>
+      <g fill="none" stroke="#567077" stroke-width="1.05" stroke-linecap="round" opacity=".87">${graduation}</g>
+      <text x="220" y="99" font-family="Arial,sans-serif" font-size="7.5" fill="#607a7f">mL</text>
+      <path d="M187 239 L190 252 H204 L207 239" fill="${glass}" stroke="#849b9c" stroke-width="1.4"/>
+      <path d="M187.5 249 H206.5 L207.5 253 V261 L204 265 H190 L186 261 V253 Z" fill="${paint('seal')}" stroke="#536b6c" stroke-width="1.3"/>
+      <path d="M190 253 V259 M194 253 V260 M200 253 V260 M204 253 V259" fill="none" stroke="#a9bdba" stroke-width="1.2"/>
+      <g fill="none" stroke="#7a9190" stroke-width="1.2" stroke-linejoin="round">
+        <path data-carbon="leader" d="M217 151 L250 135 H274"/>
+        <path d="M209 258 H241 L253 251 H273"/>
+      </g>
+      <g fill="#385654" font-family="system-ui,Arial,sans-serif">
+        <text x="279" y="139" font-size="14" font-weight="650">CO₂</text>
+        <text x="279" y="255" font-size="11">Verschluss</text>
+      </g>`;
+  };
+
+  host.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet"
+    style="display:block;width:100%;height:100%;overflow:visible" role="img" aria-labelledby="${key}title">
+    <title id="${key}title">${heat ? 'Offenes Reagenzglas mit Mineralwasser und Bromthymolblau im Wasserbad auf einer Heizplatte' : 'Gasdicht verschlossene Spritze mit Mineralwasser, Bromthymolblau und einem Kohlenstoffdioxid-Gasraum über der Flüssigkeit'}</title>
+    <defs>
+      <linearGradient id="${key}glass" x1="0" y1="0" x2="1" y2=".04">
+        <stop stop-color="#abc3c7" stop-opacity=".47"/><stop offset=".09" stop-color="#fff" stop-opacity=".76"/><stop offset=".25" stop-color="#e5eeef" stop-opacity=".34"/><stop offset=".65" stop-color="#fff" stop-opacity=".12"/><stop offset=".91" stop-color="#d0dfe0" stop-opacity=".49"/><stop offset="1" stop-color="#92aeb4" stop-opacity=".53"/>
+      </linearGradient>
+      <linearGradient id="${key}metal" x1="0" y1="0" x2=".32" y2="1">
+        <stop stop-color="#dbe6e4"/><stop offset=".30" stop-color="#f9fbf7"/><stop offset=".54" stop-color="#c3d0cf"/><stop offset="1" stop-color="#8da4a5"/>
+      </linearGradient>
+      <linearGradient id="${key}seal" x1="0" y1="0" x2=".28" y2="1">
+        <stop stop-color="#576d6c"/><stop offset=".40" stop-color="#8b9d98"/><stop offset=".68" stop-color="#667976"/><stop offset="1" stop-color="#485e5e"/>
+      </linearGradient>
+      <linearGradient id="${key}device" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#eaf1eb"/><stop offset=".65" stop-color="#c7d8d0"/><stop offset="1" stop-color="#91aaa1"/>
+      </linearGradient>
+      <linearGradient id="${key}liquid" x1="0" y1="0" x2="0" y2="1">
+        <stop data-carbon="top" stop-color="${yellow[0]}"/><stop data-carbon="middle" offset=".56" stop-color="${yellow[1]}"/><stop data-carbon="bottom" offset="1" stop-color="${yellow[2]}"/>
+      </linearGradient>
+      <radialGradient id="${key}shadow"><stop stop-color="#526f6b" stop-opacity=".20"/><stop offset=".65" stop-color="#71877a" stop-opacity=".10"/><stop offset="1" stop-color="#8c9b92" stop-opacity="0"/></radialGradient>
+      <clipPath id="${key}liquid-clip"><path d="${liquid}"/><ellipse cx="${sx}" cy="${sy}" rx="${sw}" ry="4.3"/></clipPath>
+    </defs>${heat ? bath() : syringe()}</svg>`;
+
+  const part = (name) => host.querySelector('[data-carbon="' + name + '"]');
+  const bubbles = Array.from(part('bubbles').children);
+  const piston = part('piston'), leader = part('leader'), hot = part('hot'), light = part('light');
+  const colours = ['top', 'middle', 'bottom', 'surface', 'edge'].map((name, i) => ({
+    node: part(name),
+    attr: i < 3 ? 'stop-color' : i === 3 ? 'fill' : 'stroke',
+    from: [1, 3, 5].map((index) => parseInt(yellow[i].slice(index, index+2), 16)),
+    to: [1, 3, 5].map((index) => parseInt(green[i].slice(index, index+2), 16))
+  }));
+
+  function smooth(value) {
+    const t = Math.max(0, Math.min(1, value));
+    return t * t * (3 - 2 * t);
+  }
+
+  function render(progress) {
+    const p = Math.min(1, Math.max(0, progress));
+    const draw = p < .5 ? smooth(p * 2) : 1 - smooth((p - .5) * 2);
+    const greenFraction = heat ? smooth((p - .15) / .77)
+      : p <= .5 ? smooth((p - .055) / .43) : 1 - smooth((p - .55) / .43);
+
+    for (const shade of colours) {
+      const rgb = shade.from.map((start,i) => Math.round(start + greenFraction * (shade.to[i] - start)));
+      shade.node.setAttribute(shade.attr, 'rgb(' + rgb.join(',') + ')');
+    }
+    if (heat) {
+      hot.setAttribute('opacity', (.69 * smooth(p / .3)).toFixed(3));
+      light.setAttribute('fill', p === 0 ? '#899b95' : '#e99748');
+    } else {
+      const offset = (1 - draw) * 52;
+      piston.setAttribute('transform', 'translate(0 ' + offset.toFixed(2) + ')');
+      // The tip of the leader remains halfway between the moving gasket and the fixed liquid surface.
+      const gasCentre = (97 + offset + sy) / 2;
+      leader.setAttribute('d', 'M217 ' + gasCentre.toFixed(2) + ' L250 135 H274');
+    }
+
+    const activity = heat ? smooth((p - .10) / .2) * (1 - smooth((p - .84) / .16))
+      : smooth(p / .18) * (1 - smooth((p - .50) / .41));
+    bubbles.forEach((bubble, i) => {
+      const time = (p * (heat ? 4.2 : 3.4)) - .10 - (i % 6) * .12;
+      if (activity <= .001 || time <= 0) { bubble.setAttribute('r','0'); return; }
+      const cycle = (time * (.76 + (i % 5) * .06) + (i % 3) * .18) % 1;
+      const birthY = heat ? 198 + (i % 3) * 4 : 212 + (i % 3) * 4;
+      const x0 = sx + Math.sin(i * 2.84) * (heat ? 17 : 27);
+      const radius = (1.7 + (i % 4) * .45) * activity * Math.min(1, cycle * 7);
+      bubble.setAttribute('cx', (x0 + Math.sin(cycle * 6 + i) * 2.3).toFixed(2));
+      bubble.setAttribute('cy', (birthY - cycle * (birthY - sy + 2)).toFixed(2));
+      bubble.setAttribute('r', radius.toFixed(2));
+      bubble.setAttribute('opacity', (1 - smooth((cycle - .84) / .16)).toFixed(3));
+    });
+  }
+  render(0);
+  return { render };
+}
+
+let dropsApparatusSerial = 0;
+
+function createDropsApparatus(host) {
+  const prefix = 'drop-lab-' + (++dropsApparatusSerial) + '-';
+  const id = (name) => prefix + name;
+  const fill = (name) => 'url(#' + id(name) + ')';
+  const liquid = 'M86 176 C124 162 274 162 314 176 L307 259 Q306 273 290 276 C247 284 155 284 113 277 Q97 275 95 260 Z';
+  const body = 'M74 117 Q70 114 76 115 L84 117 C135 101 270 102 314 116 Q319 117 319 121 L310 262 Q309 278 291 281 C252 289 145 289 110 280 Q94 277 92 263 L82 131 Z';
+  const stem = 'M187 46 Q186 52 184 57 V85 Q184 95 190 101 L196 127 V139 Q199 142 202 139 V127 L208 101 Q214 95 214 85 V57 Q212 51 211 46 Z';
+  const ticks = Array.from({length:8}, (_,i) =>
+    '<path d="M' + (101 + .68*i) + ' ' + (151 + 14*i) + ' l' + (i % 2 ? 9 : 16) + ' 1"/>'
+  ).join('');
+  host.innerHTML = `
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet"
+        style="display:block;width:100%;height:100%" role="img" aria-labelledby="${id('title')}">
+      <title id="${id('title')}">Tropfpipette über einem Becherglas mit salzsaurer BTB-Lösung</title>
+      <defs>
+        <linearGradient id="${id('glass')}" x2="1" y2=".06">
+          <stop stop-color="#9bb8bc" stop-opacity=".39"/><stop offset=".11" stop-color="#fafefe" stop-opacity=".72"/>
+          <stop offset=".40" stop-color="#ebf3f4" stop-opacity=".22"/><stop offset=".79" stop-color="#fff" stop-opacity=".12"/>
+          <stop offset="1" stop-color="#a4babf" stop-opacity=".52"/>
+        </linearGradient>
+        <linearGradient id="${id('yellow')}" x2="0" y2="1">
+          <stop stop-color="#ffe960"/><stop offset=".54" stop-color="#f9d331"/><stop offset="1" stop-color="#ecb923"/>
+        </linearGradient>
+        <linearGradient id="${id('surface')}" x2="0" y2="1">
+          <stop stop-color="#ffef8b"/><stop offset="1" stop-color="#ffe55b"/>
+        </linearGradient>
+        <radialGradient id="${id('shadow')}"><stop stop-color="#5d766c" stop-opacity=".30"/><stop offset=".69" stop-color="#89978c" stop-opacity=".14"/><stop offset="1" stop-color="#aab5ac" stop-opacity="0"/></radialGradient>
+        <linearGradient id="${id('rubber')}" x2="1" y2=".18"><stop stop-color="#304a59"/><stop offset=".28" stop-color="#66808b"/><stop offset=".52" stop-color="#45616d"/><stop offset="1" stop-color="#213e4c"/></linearGradient>
+        <linearGradient id="${id('clear')}" x2="1" y2=".15"><stop stop-color="#bad0d4" stop-opacity=".66"/><stop offset=".40" stop-color="#f7ffff" stop-opacity=".78"/><stop offset=".70" stop-color="#d8e8eb" stop-opacity=".74"/><stop offset="1" stop-color="#99b8be" stop-opacity=".60"/></linearGradient>
+        <radialGradient id="${id('drop')}" cx=".32" cy=".32" r=".75"><stop stop-color="#fff" stop-opacity=".89"/><stop offset=".42" stop-color="#eff7f8" stop-opacity=".45"/><stop offset="1" stop-color="#b2c8cc" stop-opacity=".86"/></radialGradient>
+        <linearGradient id="${id('cloud')}" x2=".11" y2="1"><stop stop-color="#278748"/><stop offset=".4" stop-color="#46a84a"/><stop offset="1" stop-color="#579d40" stop-opacity=".30"/></linearGradient>
+        <filter id="${id('feather')}" x="-40%" y="-40%" width="180%" height="185%"><feGaussianBlur stdDeviation="2.8"/></filter>
+        <clipPath id="${id('fluidClip')}"><path d="${liquid}"/></clipPath>
+        <clipPath id="${id('shaftClip')}"><path d="${stem}"/></clipPath>
+      </defs>
+      <ellipse cx="201" cy="283" rx="150" ry="12" fill="${fill('shadow')}"/>
+      <path d="${body}" fill="${fill('glass')}" stroke="#819b9e" stroke-width="1.65" stroke-linejoin="round"/>
+      <path d="${liquid}" fill="${fill('yellow')}"/>
+      <ellipse cx="200" cy="176" rx="114" ry="11" fill="${fill('surface')}"/>
+      <path d="M87 176 C124 190 278 191 314 176" fill="none" stroke="#b99530" opacity=".78" stroke-width="1.15"/>
+      <path d="M91 174 C130 163 261 162 303 173" fill="none" stroke="#fff9ce" opacity=".83" stroke-width="1.4"/>
+      <g clip-path="${fill('fluidClip')}">
+        <g data-drops="plume" opacity="0">
+          <g filter="${fill('feather')}">
+            <path d="M0 -1 C-3 4 -1 8 -10 13 C-20 16 -32 13 -32 22 C-32 30 -23 31 -18 25 C-23 26 -25 23 -22 21 C-18 19 -11 23 -12 29 C-13 36 -5 40 -8 48 C4 45 0 34 9 30 C18 26 24 32 28 25 C32 18 25 15 18 16 C13 17 16 20 19 20 C12 22 6 17 4 12 C2 8 3 5 0 -1 Z" fill="${fill('cloud')}"/>
+          </g>
+          <path d="M0 0 C-2 5 1 9 -4 13 C-10 18 -19 16 -24 20 C-17 19 -12 22 -9 23 C-3 25 -6 31 -5 34 C-1 29 1 23 6 21 C12 19 15 26 20 23 C17 23 19 18 14 17 C6 15 3 9 2 2 Z" fill="${fill('cloud')}" opacity=".75"/>
+          <path d="M-1 8 C1 19 -13 18 -13 24 C-13 27 -6 27 -7 31 M3 15 C9 22 16 17 21 21" stroke="#79b54a" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".47"/>
+        </g>
+      </g>
+      <ellipse data-drops="ripple" cx="199" cy="176" rx="0" ry="0" fill="none" stroke="#fff7bc" stroke-width="1.4" opacity="0"/>
+      <path d="M87 132 L95 252 Q96 267 104 272 M310 142 L304 255 Q302 270 292 274" fill="none" stroke="#fff" stroke-width="3.1" stroke-linecap="round" opacity=".76"/>
+      <path d="M98 145 L101 191" stroke="white" stroke-width="1.8" stroke-linecap="round" opacity=".73"/>
+      <path d="M99 266 C117 286 283 287 306 265" fill="none" stroke="#f6fbf9" stroke-width="2.1" opacity=".88"/>
+      <g fill="none" stroke="#486667" stroke-opacity=".7" stroke-linecap="round" stroke-width="1.35">${ticks}</g>
+      <g fill="#405d62" font-family="Arial,sans-serif" font-size="8.4" opacity=".89"><text x="101" y="143">mL</text><text x="121" y="183">100</text><text x="124" y="238">50</text></g>
+      <path d="M75 116 L84 118 C133 137 271 138 316 119 L318 119 C314 128 251 139 200 137 C142 137 109 132 83 122 L76 119" fill="#f9fcfa" fill-opacity=".75" stroke="#8da8aa" stroke-linejoin="round" stroke-width="1.45"/>
+      <g data-drops="drop" opacity="0">
+        <path d="M0 -8 C-.7 -5 -4.2 -.7 -4.2 2 A4.2 4.2 0 0 0 4.2 2 C4.2 -.7 .8 -5 0 -8Z" fill="${fill('drop')}" stroke="#708e97" stroke-width=".85"/>
+        <path d="M-1.1 -.9 Q-2.4 .6 -2.1 2.1" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/>
+      </g>
+      <path d="${stem}" fill="${fill('glass')}" stroke="#819ba0" stroke-width="1.55"/>
+      <g clip-path="${fill('shaftClip')}">
+        <path data-drops="reagent" fill="${fill('clear')}"/>
+        <path data-drops="meniscus" fill="none" stroke="#90a9ae" stroke-width="1.15"/>
+        <path d="M188 57 L188 86 Q188 93 192 97 M198.2 115 L198.2 136" fill="none" stroke="#fff" opacity=".96" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+      <path d="M196 139 Q199 141 202 139" fill="none" stroke="#7b9299" stroke-width="1.1"/>
+      <g data-drops="bulb">
+        <path d="M187 46 Q186 41 183 36 Q178 27 182 16 Q186 4 199 4 Q213 4 216 16 Q219 26 214 36 Q211 41 211 46Z" stroke="#354f5c" stroke-width="1.5" fill="${fill('rubber')}"/>
+        <path d="M186 18 Q188 10 194 9" fill="none" stroke="#b9ced2" opacity=".53" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <rect x="184" y="42" width="30" height="7" rx="2.1" fill="${fill('rubber')}" stroke="#3e5863" stroke-width="1.2"/>
+      <path d="M187 44 H210" stroke="#a4b6bb" opacity=".46" stroke-width="1"/>
+    </svg>`;
+  const part = name => host.querySelector('[data-drops="' + name + '"]');
+  const drop = part('drop');
+  const bulb = part('bulb');
+  const reagent = part('reagent');
+  const meniscus = part('meniscus');
+  const ripple = part('ripple');
+  const plume = part('plume');
+  const impactTimes = [1.15, 2.9, 4.65, 6.4, 8.15, 9.9];
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const smooth = x => { const t = clamp(x); return t*t*(3-2*t); };
+
+  function render(progress) {
+    const time = clamp(progress) * 11.6;
+    const count = impactTimes.filter(impact => time >= impact).length;
+    const next = impactTimes[count];
+    const untilImpact = next === undefined ? Infinity : next - time;
+    const sinceImpact = count ? time - impactTimes[count - 1] : Infinity;
+    const growth = clamp((0.85 - untilImpact) / .52);
+    const fall = clamp((.33 - untilImpact) / .33);
+    const size = .04 + .96 * smooth(growth);
+    const centerY = 140 + 6.3 * size + 29.7 * fall * fall;
+    drop.setAttribute('opacity', growth > 0 ? '1' : '0');
+    drop.setAttribute('transform', 'translate(199 ' + centerY + ') scale(' + size + ' ' + size * (0.87 + .14 * fall) + ')');
+    const squeeze = Math.sin(Math.PI * clamp((.85 - untilImpact) / .85));
+    bulb.setAttribute('transform', 'translate(199 46) scale(' + (1 - .12*squeeze) + ' ' + (1 + .024*squeeze) + ') translate(-199 -46)');
+    const level = 66 + (count + growth) * 3.05;
+    const curve = 'M181 ' + level + ' Q199 ' + (level + 2.4) + ' 217 ' + level;
+    reagent.setAttribute('d', curve + ' V142 H181 Z');
+    meniscus.setAttribute('d', curve);
+    const wave = clamp(sinceImpact / .48);
+    ripple.setAttribute('rx', 3 + 18*wave);
+    ripple.setAttribute('ry', 1 + 3*wave);
+    ripple.setAttribute('opacity', .85 * (1 - wave));
+    const visible = count >= 4 && sinceImpact < 1.25;
+    const strength = visible ? smooth(sinceImpact/.16) * (1 - smooth((sinceImpact-.61)/.64)) : 0;
+    plume.setAttribute('opacity', strength);
+    if (visible) {
+      const spread = smooth(sinceImpact/1.20);
+      const xScale = (.39 + .76*spread) * (count === 5 ? -1 : 1);
+      plume.setAttribute('transform','translate(199 ' + (175 + 7*spread) + ') scale(' + xScale + ' ' + (.30 + .83*spread) + ')');
+    }
+  }
+  render(0);
+  return { render };
+}
+
+'use strict';
+const chapters = [...document.querySelectorAll('main > section')];
+const chapterLinks = [...document.querySelectorAll('.chapter-nav a')];
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function station(kind, create) {
+  const card = document.querySelector('[data-kind="' + kind + '"]');
+  const control = card.querySelector('.action');
+  const controlLabel = control.querySelector('span');
+  const scene = create(card.querySelector('.scene'), kind);
+  let frame = 0;
+  function button(label, enabled = true, state = 'ready') {
+    control.disabled = !enabled;
+    controlLabel.textContent = label;
+    card.dataset.state = state;
+  }
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
+  function play({from = 0, to = 1, ms, during, finish}) {
+    stop();
+    button(during, false, 'running');
+    const start = performance.now();
+    let lastRendered = -1;
+    function tick(now) {
+      const elapsed = Math.min(1, Math.max(0, (now - start) / ms));
+      // Keep transient colour observations even when a user prefers fewer moving frames.
+      const fraction = reducedMotion.matches ? Math.floor(elapsed * 16) / 16 : elapsed;
+      if (lastRendered !== fraction) {
+        scene.render(from + (to - from) * fraction);
+        lastRendered = fraction;
+      }
+      if (elapsed < 1) frame = requestAnimationFrame(tick);
+      else { frame = 0; finish(); }
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  return { control, button, stop, play, draw: p => scene.render(p) };
+}
+
+const gases = ['acid', 'base'].map(kind => {
+  const s = station(kind, createApparatus);
+  const gas = kind === 'acid' ? 'HCl' : 'NH₃';
+  function reset() {
+    s.stop(); s.draw(0); s.button(gas + ' einleiten');
+  }
+  s.control.addEventListener('click', () => {
+    reset();
+    s.play({ms:5100, during:'Gas strömt ein',
+
+      finish:() => { s.button(gas + ' wiederholen', true, 'done'); }
+    });
+  });
+  reset();
+  return { reset };
+});
+
+const heat = station('heat', createCarbonApparatus);
+const pressure = station('pressure', createCarbonApparatus);
+let pressurePhase = 'locked';
+function resetMineral() {
+  heat.stop(); pressure.stop();
+  heat.draw(0); pressure.draw(0);
+  
+  heat.button('Reagenzglas erwärmen');
+  pressurePhase = 'locked';
+  pressure.button('Nach dem Erwärmen', false, 'locked');
+}
+heat.control.addEventListener('click', () => {
+  heat.play({ms:5200, during:'Probe wird erwärmt',
+
+    finish:() => {
+      heat.button('Erwärmt', false, 'complete');
+      pressurePhase = 'pull';
+      pressure.button('Stempel zurückziehen');
+    }
+  });
+});
+pressure.control.addEventListener('click', () => {
+  const pull = pressurePhase === 'pull';
+  if (!pull && pressurePhase !== 'push') return;
+  pressurePhase = 'running';
+  pressure.play({from:pull ? 0 : .5, to:pull ? .5 : 1, ms:3800,
+    during:pull ? 'Stempel fährt heraus' : 'Stempel fährt hinein',
+
+    finish:() => {
+      
+      pressurePhase = pull ? 'push' : 'pull';
+      pressure.button(pull ? 'Stempel eindrücken' : 'Stempel zurückziehen');
+    }
+  });
+});
+resetMineral();
+
+const drops = station('drops', createDropsApparatus);
+function resetDrops() {
+  drops.stop(); drops.draw(0); drops.button('Natronlauge zutropfen');
+}
+drops.control.addEventListener('click', () => {
+  resetDrops();
+  drops.play({ms:11600, during:'Natronlauge tropft ein',
+
+    finish:() => { drops.button('Tropfenfolge wiederholen', true, 'done'); }
+  });
+});
+resetDrops();
+
+let active = 0;
+function showChapter() {
+  if (location.hash === '#neutralisation') {
+    location.replace('#tropfenversuch');
+    return;
+  }
+  const index = chapters.findIndex(chapter => '#' + chapter.id === location.hash);
+  active = Math.max(0, index);
+  chapters.forEach((chapter, i) => {
+    chapter.hidden = i !== active;
+    if (i === active) chapterLinks[i].setAttribute('aria-current', 'page');
+    else chapterLinks[i].removeAttribute('aria-current');
+  });
+}
+window.addEventListener('hashchange', showChapter);
+showChapter();
+document.getElementById('reset').addEventListener('click', () => {
+  if (active === 0) gases.forEach(s => s.reset());
+  if (active === 1) resetMineral();
+  if (active === 2) resetDrops();
+});
+
+</script>
+</body>
+</html>
