@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f3f6f8">
-<title>Drei Versuche mit Bromthymolblau · Chemielabor</title>
+<title>Vier Versuche mit Indikatoren · Chemielabor</title>
 <style>
 :root{color-scheme:light;font-family:"Inter","DM Sans","Segoe UI",Arial,sans-serif;font-size:16px;color:#172f40;background:#f3f6f8;--navy:#143c53;--muted:#4c6572;--line:#d5dfe3}
 *{box-sizing:border-box}
@@ -61,19 +61,30 @@ h2{font-size:clamp(21px,2.7vw,35px);line-height:1.09;letter-spacing:-.045em;font
 .setup[data-state=locked] .action svg,.setup[data-state=complete] .action svg{display:none}
 #tropfenversuch .setup-grid{grid-template-columns:minmax(0,1fr);max-width:760px;margin-inline:auto}
 #tropfenversuch .scene{height:clamp(220px,42vh,390px);aspect-ratio:auto;max-height:none}
-@media(max-width:850px){.bar{flex-wrap:wrap;padding:7px 0;row-gap:7px}.chapter-nav{order:3;width:100%}.chapter-nav a{flex:1;justify-content:center;text-align:center;padding:7px 3px;min-height:38px}}
+@media(max-width:950px){.bar{flex-wrap:wrap;padding:7px 0;row-gap:7px}.chapter-nav{order:3;width:100%}.chapter-nav a{flex:1;justify-content:center;text-align:center;padding:7px 3px;min-height:38px}}
 @media(max-width:420px){.chapter-nav a{font-size:13px}.bar{min-height:46px}.action{font-size:12px}}
 
+#ammoniumchlorid .setup-grid{grid-template-columns:minmax(0,1fr);max-width:760px;margin-inline:auto}
+#ammoniumchlorid .scene{height:clamp(225px,45vh,410px);aspect-ratio:auto;max-height:none}
+@media(min-width:581px) and (max-width:750px){
+  #gase .setup-head{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:540px){
+  .chapter-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chapter-nav a{min-height:44px}
+  #name-acid{overflow-wrap:anywhere;hyphens:auto}
+  #ammoniumchlorid .scene{height:auto;aspect-ratio:1.55}
+}
 </style>
 </head>
 <body>
 <header><div class="bar">
   <div class="brand"><span class="brand-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6m-5 0v6l-6 10a1.2 1.2 0 0 0 1 2h14a1.2 1.2 0 0 0 1-2L14 9V3M7.5 14.5c3-1.4 5 1.7 9 0"/><circle cx="10" cy="17.4" r=".7" fill="currentColor" stroke="none"/></svg></span>Chemielabor</div>
-<nav class="chapter-nav" aria-label="Versuch auswählen"><a href="#gase" aria-current="page">1 · Gase</a><a href="#mineralwasser">2 · Mineralwasser</a><a href="#tropfenversuch">3 · Tropfenversuch</a></nav>
+<nav class="chapter-nav" aria-label="Versuch auswählen"><a href="#gase" aria-current="page">1 · Gase</a><a href="#ammoniumchlorid">2 · Ammoniumchlorid</a><a href="#mineralwasser">3 · Mineralwasser</a><a href="#tropfenversuch">4 · Tropfenversuch</a></nav>
   <button class="reset" type="button" id="reset" title="Aktuellen Versuch zurücksetzen"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"/><path d="M4.7 9a8 8 0 1 1-.3 5"/></svg>Zurücksetzen</button>
 </div></header>
 <main><section id="gase" aria-labelledby="title-gase"><div class="intro"><h1 id="title-gase">Gase in Wasser</h1><p>Beide Bechergläser enthalten Wasser mit Bromthymolblau (BTB). Leite die Gase ein und vergleiche die beiden Bechergläser.</p></div><div class="setup-grid"><article class="setup" data-kind="acid" aria-labelledby="name-acid">
-      <div class="setup-head"><div><p class="glass-label">Becherglas 1</p><h2 id="name-acid">Chlorwasserstoff</h2></div><span class="formula">HCl<small>(g)</small></span></div>
+      <div class="setup-head"><div><p class="glass-label">Becherglas 1</p><h2 id="name-acid">Wasserstoffchlorid</h2></div><span class="formula">HCl<small>(g)</small></span></div>
       <div class="scene" role="img" aria-label="Gasspritze mit Einleitungsrohr im ersten Becherglas"></div>
       <div class="setup-foot">
         <button class="action" type="button"><svg class="icon play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.8a.8.8 0 0 1 1.2-.7l10 6.2a.8.8 0 0 1 0 1.4l-10 6.2a.8.8 0 0 1-1.2-.7z" fill="currentColor"/></svg><svg class="icon replay" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v5h5M3.5 8a7 7 0 1 1 .2 5"/></svg><span>HCl einleiten</span></button>
@@ -84,7 +95,21 @@ h2{font-size:clamp(21px,2.7vw,35px);line-height:1.09;letter-spacing:-.045em;font
       <div class="setup-foot">
         <button class="action" type="button"><svg class="icon play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.8a.8.8 0 0 1 1.2-.7l10 6.2a.8.8 0 0 1 0 1.4l-10 6.2a.8.8 0 0 1-1.2-.7z" fill="currentColor"/></svg><svg class="icon replay" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v5h5M3.5 8a7 7 0 1 1 .2 5"/></svg><span>NH₃ einleiten</span></button>
       </div>
-    </article></div></section><section id="mineralwasser" hidden aria-labelledby="title-mineralwasser"><div class="intro"><h1 id="title-mineralwasser">Kohlensäure im Mineralwasser</h1><p>Beide Proben enthalten kohlensäurehaltiges Mineralwasser und BTB. Erwärme zuerst das Reagenzglas. Verändere dann den Druck in der verschlossenen Spritze.</p></div><div class="setup-grid"><article class="setup" data-kind="heat" aria-labelledby="name-heat">
+    </article></div></section>
+<section id="ammoniumchlorid" hidden aria-labelledby="title-ammoniumchlorid">
+  <div class="intro">
+    <h1 id="title-ammoniumchlorid">Ammoniumchlorid erhitzen</h1>
+    <p>Erhitze die Probe. Vergleiche Papier I nahe dem Salz mit Papier II nahe der Öffnung.</p>
+  </div>
+  <div class="setup-grid">
+    <article class="setup" data-kind="ammonium" aria-labelledby="name-ammonium">
+      <div class="setup-head"><h2 id="name-ammonium">Feuchtes Universalindikatorpapier</h2><span class="formula">NH₄Cl<small>(s)</small></span></div>
+      <div class="scene"></div>
+      <div class="setup-foot"><button class="action" type="button"><svg class="icon play" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.8a.8.8 0 0 1 1.2-.7l10 6.2a.8.8 0 0 1 0 1.4l-10 6.2a.8.8 0 0 1-1.2-.7z" fill="currentColor"/></svg><svg class="icon replay" viewBox="0 0 20 20" aria-hidden="true" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v5h5M3.5 8a7 7 0 1 1 .2 5"/></svg><span>Ammoniumchlorid erhitzen</span></button></div>
+    </article>
+  </div>
+</section>
+<section id="mineralwasser" hidden aria-labelledby="title-mineralwasser"><div class="intro"><h1 id="title-mineralwasser">Kohlensäure im Mineralwasser</h1><p>Beide Proben enthalten kohlensäurehaltiges Mineralwasser und BTB. Erwärme zuerst das Reagenzglas. Verändere dann den Druck in der verschlossenen Spritze.</p></div><div class="setup-grid"><article class="setup" data-kind="heat" aria-labelledby="name-heat">
       <div class="setup-head"><div><p class="glass-label">Offenes Reagenzglas</p><h2 id="name-heat">Erwärmen</h2></div><span class="formula">Wärme</span></div>
       <div class="scene" role="img" aria-label="Reagenzglas in einem beheizbaren Wasserbad"></div>
       <div class="setup-foot">
@@ -579,6 +604,127 @@ function createDropsApparatus(host) {
 }
 
 'use strict';
+function ammoniumScene() {
+  const fibers = Array.from({length: 17}, (_, i) => {
+    const x = 138 + (i * 13) % 31;
+    const y = -21 + (i * 7) % 10;
+    const drift = i % 2 ? 1 : -1;
+    return '<path d="M' + x + ' ' + y + 'q' + (11 * drift) + ' 8 1 11t3 10t-2 12t4 10" stroke="' +
+      ['#f9fcff','#93a8af','#c8d6db','#b6c8ce'][i % 4] + '" stroke-width="' + (i % 3 ? 1.2 : 1.75) + '"/>';
+  }).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="am-scene-title am-scene-desc">
+    <title id="am-scene-title">Ammoniumchlorid und zwei feuchte Indikatorpapiere im Reagenzglas</title>
+    <desc id="am-scene-desc" data-am="description">Streifen I liegt nahe dem Salz, Streifen II nahe der Öffnung. Dazwischen liegt locker gepackte Glaswolle. Beide Streifen sind zu Beginn grün.</desc>
+    <defs>
+      <linearGradient id="am-metal"><stop stop-color="#6c818b"/><stop offset=".18" stop-color="#aabfc5"/><stop offset=".42" stop-color="#eef6f7"/><stop offset=".60" stop-color="#b9c9ce"/><stop offset="1" stop-color="#697f89"/></linearGradient>
+      <linearGradient id="am-metal-edge" x2="0" y2="1"><stop stop-color="#e0e9eb"/><stop offset=".3" stop-color="#a5b8bf"/><stop offset="1" stop-color="#657d86"/></linearGradient>
+      <linearGradient id="am-cast" x2=".2" y2="1"><stop stop-color="#627e8c"/><stop offset=".48" stop-color="#486574"/><stop offset="1" stop-color="#2a4856"/></linearGradient>
+      <linearGradient id="am-glass" x2="0" y2="1"><stop stop-color="#bdd7de" stop-opacity=".62"/><stop offset=".13" stop-color="#edf8fa" stop-opacity=".70"/><stop offset=".36" stop-color="#fff" stop-opacity=".22"/><stop offset=".72" stop-color="#e8f4f4" stop-opacity=".48"/><stop offset="1" stop-color="#a9c7cd" stop-opacity=".56"/></linearGradient>
+      <linearGradient id="am-salt" x2=".2" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#f8faf8"/><stop offset="1" stop-color="#c1ccca"/></linearGradient>
+      <linearGradient id="am-fire" x2="0" y2="1"><stop stop-color="#a3e6fb" stop-opacity=".50"/><stop offset=".56" stop-color="#65bfea" stop-opacity=".86"/><stop offset="1" stop-color="#347fca"/></linearGradient>
+      <clipPath id="am-wool-clip"><path d="M137 -18q5 -5 10 0q5 -3 9 0q5 -3 10 0q5 3 2 9q5 5 1 11q5 5 -1 9q2 8 -6 9q-5 3 -9 -1q-5 4 -11 -1q-8 1 -6 -6q-4 -5 0 -11q-5 -5 1 -11q-4 -3 0 -8Z"/></clipPath>
+    </defs>
+
+    <g aria-hidden="true">
+      <ellipse cx="149" cy="254" rx="66" ry="5" fill="#263e50" opacity=".09"/>
+      <ellipse cx="378" cy="253" rx="75" ry="5.5" fill="#263e50" opacity=".10"/>
+      <path d="M320 242l17 -7h87l21 8v7H320Z" fill="url(#am-cast)" stroke="#425e69" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M321 243h122" stroke="#90a5ad" stroke-width="2"/>
+      <rect x="397" y="74" width="7.5" height="164" rx="3.1" fill="url(#am-metal)" stroke="#7e9198"/>
+      <rect x="391" y="233" width="19" height="6" rx="2" fill="url(#am-metal-edge)" stroke="#72888f"/>
+      <path d="M289 104h112v6H289z" fill="url(#am-metal-edge)" stroke="#82969c"/>
+      <rect x="393" y="97" width="16" height="19" rx="3" fill="url(#am-cast)" stroke="#425b67"/>
+      <path d="M408 106h11" stroke="#748c96" stroke-width="3"/><rect x="415" y="99" width="6" height="14" rx="2" fill="#354f5c"/>
+      <circle cx="399.5" cy="106.5" r="3" fill="#a2b3b8"/>
+
+      <g transform="translate(116 162) rotate(-22)">
+        <path d="M300 -21H22a21 21 0 0 0 0 42h278" fill="url(#am-glass)" stroke="#7798a2" stroke-width="2" stroke-linejoin="round"/>
+        <ellipse cx="300" cy="0" rx="4.3" ry="21.4" fill="#ebf6f7" fill-opacity=".72" stroke="#75939d" stroke-width="1.8"/>
+        <ellipse cx="300" cy="0" rx="2.1" ry="18.3" fill="#fff" fill-opacity=".76" stroke="#b3c9ce" stroke-width=".8"/>
+
+        <g data-am="salt">
+          <path d="M4 -2q3 -1.5 6 1.5l4 -.8l3 2.4l4 .1l2.5 2.5l4 .1l3 3.2l3 -.3l4 2.5l3 .2l2 2l4 .9l4 2.7l5 1.4l5 2.4H23Q7 19 4 -2Z" fill="url(#am-salt)" stroke="#a9bbb9" stroke-width="1"/>
+          <path d="M10 3l2 -1m1 4l2 -.7m2 3l2 -1m4 -2l2 1m1 5l2 -.4m5 3l2 -.7m5 .8l2 1m4 .2l1.5 1" stroke="#a2b2b1" stroke-width="1.15" stroke-linecap="round"/>
+        </g>
+
+        <g stroke="#526d63" stroke-width="1.2" stroke-linejoin="round">
+          <path data-am="near" fill="#73ad68" d="M75 -9l47 -1l1 24l-47 1Z"/>
+          <path data-am="far" fill="#73ad68" d="M210 -10l49 1l-1 24l-48 -1Z"/>
+        </g>
+        <path d="M77 -7l43 -1m92 0l44 1" fill="none" stroke="#fff" stroke-opacity=".62" stroke-width="1.3"/>
+        <g clip-path="url(#am-wool-clip)">
+          <path d="M132 -22h43v44h-43z" fill="#e1eaec"/>
+          <g fill="none" stroke-linecap="round">${fibers}
+            <path d="M135 -14q12 11 22 3t16 5M132 2q8 -5 18 2t20 -4M136 12q9 11 16 -1t21 3" stroke="#b4c5c9" stroke-width="1.2"/>
+          </g>
+        </g>
+        <g data-am="deposit" opacity="0" fill="#fdfefe" stroke="#cdd8dc" stroke-width=".6">
+          <path d="M263 14q4 -3 7 -.4q3 -2 6 0q4 -3 8 -.3l5 .6q-7 3 -15 3t-11 -2Z"/>
+          <circle cx="273" cy="11.5" r="1.3"/><circle cx="277.5" cy="11" r=".95"/><circle cx="285" cy="12" r="1.15"/>
+        </g>
+        <path d="M15 -15q4 -3 8 -3h270M27 18.5h265" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" opacity=".86"/>
+        <path d="M295 -21H22a21 21 0 0 0 0 42h273" fill="none" stroke="#77959e" stroke-width="1.35"/>
+        <g fill="none" stroke-linecap="round">
+          <path d="M175 -20q4 -5 10 -2l8 6M177 21q7 8 14 2l6 -6" stroke="#5b717d" stroke-width="4.5"/>
+          <path d="M175 -20l4 -2m-2 43l4 3" stroke="#324c56" stroke-width="6.3"/>
+          <path d="M192 -16l4 7m0 20l-4 9" stroke="#8fa4ad" stroke-width="3.1"/>
+        </g>
+      </g>
+
+      <path d="M112 244l15 -7h31l18 7v5q-32 6 -64 -1Z" fill="url(#am-cast)" stroke="#465f69" stroke-width="1.5"/>
+      <ellipse cx="144" cy="242.5" rx="23" ry="3.5" fill="#8097a0" opacity=".70"/>
+      <path d="M138 213v25q0 3 7 3t7 -3v-25Z" fill="url(#am-metal)" stroke="#657f88" stroke-width="1.4"/>
+      <rect x="136" y="221" width="18" height="11" rx="2.2" fill="url(#am-metal)" stroke="#6e8690" stroke-width="1.2"/>
+      <ellipse cx="142" cy="226" rx="2.8" ry="2" fill="#435e69"/><ellipse cx="150.5" cy="226" rx="1.1" ry="1.7" fill="#5a737c"/>
+      <path d="M154 236l13 -3" stroke="#778f95" stroke-width="5"/><path d="M167 233q16 -5 23 4t21 4" stroke="#364f58" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g data-am="flame" opacity="0">
+        <path d="M139 212q-4 -9 2 -19q4 -9 4 -20q8 12 7 24q5 8 -2 15Z" fill="url(#am-fire)" stroke="#75b9df" stroke-width=".55"/>
+        <path d="M141 212q3 -5 3.5 -15q4 6 4.7 15Z" fill="#b9f1fb"/>
+      </g>
+      <ellipse cx="145" cy="213" rx="7.1" ry="2.15" fill="#657f88" stroke="#607985"/>
+      <path d="M138 213q7 3 14 0" fill="none" stroke="#b9cdd2" stroke-width="1.3"/>
+
+      <g fill="none" stroke="#71878d" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M199 118l-19 -24h-55"/><path d="M328 63l-16 -23h-44"/>
+        <path d="M268 125l16 31h48"/><path d="M132 166l-22 8H53"/>
+      </g>
+      <g font-family="system-ui,Arial,sans-serif" fill="#264959" font-size="16.5" font-weight="620">
+        <text x="124" y="87">Papier I</text><text x="268" y="33">Papier II</text>
+        <text x="282" y="176" font-size="15">Glaswolle</text><text x="53" y="167" font-size="16">NH₄Cl</text>
+      </g>
+    </g>
+  </svg>`;
+}
+
+function drawAmmonium(scene, progress) {
+  function fraction(from, to) {
+    const t = Math.max(0, Math.min(1, (progress - from) / (to - from)));
+    return t * t * (3 - 2 * t);
+  }
+  function shade(a, b, t) {
+    return 'rgb(' + a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(',') + ')';
+  }
+  const part = name => scene.querySelector('[data-am="' + name + '"]');
+  const green = [115, 173, 104], yellow = [234, 185, 73];
+  const near = progress < .63 ? shade(green, yellow, fraction(.33, .63)) :
+    shade(yellow, [206, 67, 55], fraction(.63, .87));
+  part('near').setAttribute('fill', near);
+  part('far').setAttribute('fill', shade(green, [54, 112, 172], fraction(.29, .72)));
+  const flame = part('flame');
+  const lit = fraction(0, .08) * (1 - fraction(.84, .99));
+  flame.setAttribute('opacity', lit.toFixed(3));
+  const flicker = 1 + .055 * Math.sin(progress * 104);
+  flame.setAttribute('transform', 'translate(145 213) scale(1 ' + flicker.toFixed(3) + ') translate(-145 -213)');
+  part('salt').setAttribute('transform','translate(0 18) scale(1 ' + (1 - .25 * fraction(.22, .89)).toFixed(3) + ') translate(0 -18)');
+  part('deposit').setAttribute('opacity', (.81 * fraction(.46, .95)).toFixed(3));
+  const description = progress === 0 ? 'Streifen I liegt nahe dem Salz, Streifen II nahe der Öffnung. Dazwischen liegt locker gepackte Glaswolle. Beide Streifen sind zu Beginn grün.' :
+    progress < .72 ? 'Das Salz wird von unten erhitzt. Zwei feuchte Papierstreifen liegen im Reagenzglas beiderseits der Glaswolle.' :
+    progress < .87 ? 'Papier I ist gelb bis orange, Papier II blau.' : 'Papier I nahe dem Salz ist rot, Papier II nahe der Öffnung blau.';
+  const desc = part('description');
+  if (desc.textContent !== description) desc.textContent = description;
+}
+
+
 const chapters = [...document.querySelectorAll('main > section')];
 const chapterLinks = [...document.querySelectorAll('.chapter-nav a')];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -635,6 +781,25 @@ const gases = ['acid', 'base'].map(kind => {
   reset();
   return { reset };
 });
+
+const ammonium = station('ammonium', host => {
+  host.innerHTML = ammoniumScene();
+  return { render: progress => drawAmmonium(host, progress) };
+});
+function resetAmmonium() {
+  ammonium.stop();
+  ammonium.draw(0);
+  ammonium.button('Ammoniumchlorid erhitzen');
+}
+ammonium.control.addEventListener('click', () => {
+  resetAmmonium();
+  ammonium.play({
+    ms: 7800,
+    during: 'Ammoniumchlorid wird erhitzt',
+    finish: () => ammonium.button('Erhitzen wiederholen', true, 'done')
+  });
+});
+resetAmmonium();
 
 const heat = station('heat', createCarbonApparatus);
 const pressure = station('pressure', createCarbonApparatus);
@@ -703,9 +868,13 @@ function showChapter() {
 window.addEventListener('hashchange', showChapter);
 showChapter();
 document.getElementById('reset').addEventListener('click', () => {
-  if (active === 0) gases.forEach(s => s.reset());
-  if (active === 1) resetMineral();
-  if (active === 2) resetDrops();
+  const resetChapter = {
+    gase: () => gases.forEach(s => s.reset()),
+    ammoniumchlorid: resetAmmonium,
+    mineralwasser: resetMineral,
+    tropfenversuch: resetDrops
+  };
+  resetChapter[chapters[active].id]();
 });
 
 </script>
